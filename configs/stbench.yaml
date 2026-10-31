@@ -1,0 +1,482 @@
+# STBench: 14 models and 2 baselines on the four STBench datasets
+# (pNEUMA 5 s bins, inD 1 s, NGSIM US-101 1.5 s, I-24 MOTION 5 s).
+# Dataset paths point at the preprocessing outputs in data/processed/.
+#
+# - Split: whole recordings held out (pNEUMA 12/2/4, inD 8/2/2, I-24 6/2/2 days);
+#   NGSIM has a single recording and is cut in time (70/15/15). Windows never
+#   cross a piece.
+# - Input and target: average vehicle count (channel 0) only.
+# - Windows: each model keeps its original history (4-12 steps); horizon 4.
+#   first_target = 12 makes every model forecast exactly the same targets.
+# - Scaler: fit on the raw training pieces over all nodes.
+# - Loss and metrics are NOT zero-masked (zero counts are empty roads);
+#   result.json also reports the zero-masked metrics.
+# - Time-of-day / day-of-week come from the recordings' real clock times
+#   (time_of_day_size = seconds per day / bin size, set per dataset).
+# - Epochs: capped at 500; each model stops by early stopping after 15% of
+#   its cap without validation improvement (75 epochs). MegaCRN's curriculum
+#   needs longer: its cap is 2000 (patience 300).
+# - Each model keeps its published architecture, loss, optimizer and schedule.
+# - Baselines: copy_last (repeat the last value) and historical_average (each
+#   segment's mean training count), not trained.
+seed: 42
+device: cuda
+datasets:
+  pneuma:
+    data: ../data/processed/pneuma/traffic.npz
+    adjacency: ../data/processed/pneuma/adjacency.csv
+    spatial_embedding: ../data/processed/pneuma/spatial_embedding.txt
+    node_coordinates: ../data/processed/pneuma/nodes.csv
+    split: recordings
+    channel: 0
+    val_recordings:
+    - 20181029_dX_0830_0900
+    - 20181101_dX_0930_1000
+    test_recordings:
+    - 20181024_dX_0930_1000
+    - 20181029_dX_1000_1030
+    - 20181030_dX_0800_0830
+    - 20181101_dX_0830_0900
+    first_target: 12
+    history: 5
+    horizon: 4
+    adjacency_weighting: binary
+    adjacency_self_loops: true
+  ind:
+    data: ../data/processed/ind/traffic.npz
+    adjacency: ../data/processed/ind/adjacency.csv
+    spatial_embedding: ../data/processed/ind/spatial_embedding.txt
+    node_coordinates: ../data/processed/ind/nodes.csv
+    split: recordings
+    channel: 0
+    # recordings 18-24 Tuesday, 25-29 Wednesday; start hours 16-18
+    val_recordings:
+    - ind23
+    - ind26
+    test_recordings:
+    - ind20
+    - ind28
+    first_target: 12
+    history: 5
+    horizon: 4
+    adjacency_weighting: binary
+    adjacency_self_loops: true
+  ngsim:
+    data: ../data/processed/ngsim/traffic.npz
+    adjacency: ../data/processed/ngsim/adjacency.csv
+    spatial_embedding: ../data/processed/ngsim/spatial_embedding.txt
+    node_coordinates: ../data/processed/ngsim/nodes.csv
+    # one 44-minute recording: first 70% train, next 15% val, last 15% test
+    split: chronological
+    train_ratio: 0.70
+    val_ratio: 0.15
+    channel: 0
+    first_target: 12
+    history: 5
+    horizon: 4
+    adjacency_weighting: binary
+    adjacency_self_loops: true
+  i24:
+    data: ../data/processed/i24/traffic.npz
+    adjacency: ../data/processed/i24/adjacency.csv
+    spatial_embedding: ../data/processed/i24/spatial_embedding.txt
+    # I-24 MOTION has no geographic coordinates: segment midpoints on the
+    # network's local plane (only PatchSTG's spatial partition uses them)
+    node_coordinates: ../data/processed/i24/node_coordinates.csv
+    split: recordings
+    channel: 0
+    # whole days; Thanksgiving (11-24) and Black Friday (11-25) stay in training
+    val_recordings:
+    - i24_20221128
+    - i24_20221130
+    test_recordings:
+    - i24_20221122
+    - i24_20221201
+    first_target: 12
+    history: 5
+    horizon: 4
+    adjacency_weighting: binary
+    adjacency_self_loops: true
+models:
+  agcrn:
+    parameters:
+      input_dim: 1
+      output_dim: 1
+      hidden_dim: 64
+      embed_dim: 10
+      num_layers: 2
+      cheb_order: 2
+    training:
+      seed: 10
+      initialization: xavier_uniform
+      output_space: real
+      grad_clip: null
+      optimizer:
+        name: adam
+        learning_rate: 0.003
+  astgcn:
+    parameters:
+      input_dim: 1
+      blocks: 2
+      cheb_order: 3
+      cheb_channels: 64
+      time_channels: 64
+      time_stride: 2
+    data:
+      history: 8
+      normalize_targets: false
+    training:
+      initialization: native
+      output_space: real
+  bigst:
+    parameters:
+      input_dim: 1
+      hidden_dim: 32
+      num_layers: 3
+      temperature: 0.25
+      random_feature_dim: 64
+      node_dim: 32
+      time_dim: 32
+      time_of_day_size: 17280
+      day_of_week_size: 7
+      residual: true
+      layer_norm: true
+      spatial_loss: false
+      dropout: 0.3
+    data:
+      add_time_features: true
+      time_of_day_size: 17280
+    dataset_overrides:
+      ind:
+        parameters:
+          time_of_day_size: 86400
+        data:
+          time_of_day_size: 86400
+      ngsim:
+        parameters:
+          time_of_day_size: 57600
+        data:
+          time_of_day_size: 57600
+    training:
+      optimizer:
+        name: adam
+        learning_rate: 0.001
+        weight_decay: 0.0001
+      scheduler:
+        name: multistep
+        milestones:
+        - 80
+        - 100
+        gamma: 0.1
+  d2stgnn:
+    parameters:
+      input_dim: 1
+      hidden_dim: 32
+      node_dim: 12
+      time_dim: 12
+      sequence_length: 12
+      temporal_kernel: 3
+      spatial_order: 2
+      gap: 3
+      layers: 3
+      time_of_day_size: 17280
+      dropout: 0.1
+    data:
+      history: 12
+      add_time_features: true
+      time_of_day_size: 17280
+      adjacency_self_loops: false
+    dataset_overrides:
+      ind:
+        parameters:
+          time_of_day_size: 86400
+        data:
+          time_of_day_size: 86400
+      ngsim:
+        parameters:
+          time_of_day_size: 57600
+        data:
+          time_of_day_size: 57600
+    training:
+      optimizer:
+        name: adam
+        learning_rate: 0.002
+        weight_decay: 1.0e-05
+      scheduler:
+        name: multistep
+        milestones:
+        - 30
+        - 38
+        - 46
+        - 54
+        gamma: 0.5
+  dcrnn:
+    parameters:
+      input_dim: 1
+      output_dim: 1
+      hidden_dim: 64
+      num_layers: 2
+      max_diffusion_step: 2
+      filter_type: dual_random_walk
+      cl_decay_steps: 2000
+      use_curriculum_learning: true
+    data:
+      adjacency_weighting: gaussian
+      adjacency_self_loops: false
+      adjacency_normalized_k: 0.1
+    training:
+      optimizer:
+        name: adam
+        learning_rate: 0.01
+        epsilon: 0.001
+        weight_decay: 0.0
+      scheduler:
+        name: multistep
+        milestones:
+        - 20
+        - 30
+        - 40
+        - 50
+        gamma: 0.1
+  gman:
+    parameters:
+      input_dim: 1
+      attention_heads: 8
+      head_dim: 8
+      layers: 5
+      batch_norm_decay: 0.1
+    data:
+      normalize_targets: false
+    training:
+      loss: masked_mse
+      scheduler:
+        name: step
+        step_size: 5
+        gamma: 0.9
+  graph_wavenet:
+    parameters:
+      input_dim: 1
+      hidden_dim: 32
+      dropout: 0.3
+      blocks: 4
+      layers: 2
+      graph_order: 2
+      adaptive_adjacency: true
+    data:
+      history: 4
+      adjacency_self_loops: false
+    training:
+      optimizer:
+        name: adam
+        learning_rate: 0.001
+        weight_decay: 0.0001
+  mega_crn:
+    parameters:
+      input_dim: 1
+      hidden_dim: 64
+      memory_size: 20
+      memory_dim: 64
+      num_layers: 1
+      cheb_order: 3
+      cl_decay_steps: 2000
+      use_curriculum_learning: true
+      triplet_weight: 0.01
+      compact_weight: 0.01
+    training:
+      # teacher forcing decays per batch (k = 2000): on the smaller datasets it
+      # only ends after several hundred epochs, so the cap is raised
+      epochs: 2000
+      optimizer:
+        name: adam
+        learning_rate: 0.01
+        epsilon: 0.001
+      scheduler:
+        name: multistep
+        milestones:
+        - 25
+        - 50
+        gamma: 0.1
+  pgcn:
+    parameters:
+      input_dim: 1
+      hidden_dim: 32
+      dropout: 0.3
+      blocks: 4
+      layers: 2
+      graph_order: 2
+      adaptive_window: 5
+    data:
+      adjacency_self_loops: false
+    training:
+      optimizer:
+        name: adam
+        learning_rate: 0.001
+        weight_decay: 0.0001
+  patchstg:
+    parameters:
+      temporal_patch_size: 5
+      temporal_patch_count: 1
+      spatial_patch_size: 3
+      spatial_patch_count: 128
+      layers: 5
+      factors: 8
+      input_dim: 64
+      node_dim: 32
+      time_of_day_dim: 32
+      day_of_week_dim: 32
+      time_of_day_size: 17280
+      day_of_week_size: 7
+      recur_times: 7
+    data:
+      add_time_features: true
+      time_of_day_size: 17280
+      normalize_targets: false
+    # spatial patches: 2^recur_times KD-tree leaves of 2-3 nodes, padded to
+    # spatial_patch_size with the most similar nodes
+    dataset_overrides:
+      ind:
+        parameters:
+          spatial_patch_count: 4
+          factors: 1
+          recur_times: 2
+          time_of_day_size: 86400
+        data:
+          time_of_day_size: 86400
+      ngsim:
+        parameters:
+          spatial_patch_count: 8
+          factors: 1
+          recur_times: 3
+          time_of_day_size: 57600
+        data:
+          time_of_day_size: 57600
+      i24:
+        parameters:
+          spatial_patch_count: 32
+          factors: 1
+          recur_times: 5
+    training:
+      output_space: real
+      optimizer:
+        name: adamw
+        learning_rate: 0.002
+        weight_decay: 0.0001
+      scheduler:
+        name: multistep
+        milestones:
+        - 1
+        - 35
+        - 40
+        gamma: 0.5
+  st_llm:
+    parameters:
+      input_dim: 1
+      graph_hidden_dim: 64
+      gpt_dim: 768
+      gpt_layers: 6
+      dropout: 0.1
+      pretrained_model: gpt2
+      local_files_only: false
+    training:
+      optimizer:
+        name: ranger
+        learning_rate: 0.001
+        weight_decay: 0.0001
+  st_ssl:
+    parameters:
+      input_dim: 1
+      hidden_dim: 64
+      output_dim: 1
+      dropout: 0.1
+      prototypes: 4
+      temperature: 0.5
+      augmentation_percent: 0.1
+      temporal_weight: 1.0
+      spatial_weight: 1.0
+    data:
+      history: 9
+      adjacency_self_loops: false
+    training:
+      drop_last_train: true
+  stfgnn:
+    parameters:
+      input_dim: 1
+      hidden_dim: 64
+      filters:
+      - - 64
+        - 64
+        - 64
+      - - 64
+        - 64
+        - 64
+      - - 64
+        - 64
+        - 64
+      activation: GLU
+      use_mask: true
+    data:
+      history: 10
+      normalize_inputs: false
+      normalize_targets: false
+    training:
+      loss: masked_huber
+      output_space: real
+      scheduler:
+        name: polynomial
+        power: 2
+  tmdcn:
+    parameters:
+      input_dim: 1
+      embed_dim: 32
+      attention_layers: 4
+      attention_hidden_dim: 128
+      temporal_kernels:
+      - 5
+      - 9
+      - 13
+      dynamic_channels: 32
+      graph_layers: 2
+      graph_order: 3
+      graph_hidden_dim: 512
+      graph_output_dim: 256
+      output_hidden_dims:
+      - 128
+      - 64
+      - 16
+      dropout: 0.2
+    data:
+      history: 4
+      normalize_targets: false
+    training:
+      loss: masked_huber
+      output_space: real
+      optimizer:
+        name: adamw
+        learning_rate: 0.001
+        weight_decay: 0.001
+      scheduler:
+        name: cosine
+        minimum_learning_rate: 0.0
+  copy_last: {}
+  historical_average: {}
+training:
+  # Train until convergence: early stopping after 15% of the epoch cap without
+  # validation improvement (patience_fraction), with a high cap. TMDCN's cosine
+  # and STFGNN's polynomial schedules span the full cap.
+  epochs: 500
+  batch_size: 32
+  num_workers: 0
+  loss: masked_mae
+  grad_clip: 5.0
+  patience_fraction: 0.15
+  output_space: normalized
+  optimizer:
+    name: adam
+    learning_rate: 0.001
+    weight_decay: 0.0
+    epsilon: 1.0e-08
+  scheduler:
+    name: none
+metrics:
+  null_value: null
+  percentage_null_value: null
