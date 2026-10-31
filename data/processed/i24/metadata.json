@@ -1,0 +1,1396 @@
+{
+  "dataset": "I-24 MOTION (Nashville), road coordinates",
+  "shape": [
+    32529,
+    70,
+    3
+  ],
+  "features": [
+    "average_vehicle_count",
+    "flow_veh_per_h",
+    "speed_kmh"
+  ],
+  "count": "time-weighted vehicles on the observed part of the segment, scaled to its full length",
+  "speed_fill": "none: speed is NaN where observed_mask is False (no vehicle on the observed part)",
+  "observed_length_m": "traffic.npz key, (recording, node): observed length after camera gaps, per day",
+  "free_flow_kmh": "nodes.csv reference only, not applied",
+  "bin_seconds": 5,
+  "sample_hz": 5,
+  "recording_boundaries": [
+    {
+      "recording": "i24_20221121",
+      "piece": 0,
+      "start": 0,
+      "end": 2878,
+      "t_start_s": 0.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221122",
+      "piece": 0,
+      "start": 2878,
+      "end": 5756,
+      "t_start_s": 0.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221123",
+      "piece": 0,
+      "start": 5756,
+      "end": 8634,
+      "t_start_s": 0.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 0,
+      "start": 8634,
+      "end": 8690,
+      "t_start_s": 290.0,
+      "t_end_s": 570.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 1,
+      "start": 8690,
+      "end": 9593,
+      "t_start_s": 675.0,
+      "t_end_s": 5190.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 2,
+      "start": 9593,
+      "end": 10109,
+      "t_start_s": 5295.0,
+      "t_end_s": 7875.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 3,
+      "start": 10109,
+      "end": 10415,
+      "t_start_s": 8145.0,
+      "t_end_s": 9675.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 4,
+      "start": 10415,
+      "end": 10596,
+      "t_start_s": 9735.0,
+      "t_end_s": 10640.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 5,
+      "start": 10596,
+      "end": 10741,
+      "t_start_s": 10690.0,
+      "t_end_s": 11415.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 6,
+      "start": 10741,
+      "end": 10772,
+      "t_start_s": 11570.0,
+      "t_end_s": 11725.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 7,
+      "start": 10772,
+      "end": 10939,
+      "t_start_s": 11755.0,
+      "t_end_s": 12590.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 8,
+      "start": 10939,
+      "end": 11171,
+      "t_start_s": 12615.0,
+      "t_end_s": 13775.0
+    },
+    {
+      "recording": "i24_20221124",
+      "piece": 9,
+      "start": 11171,
+      "end": 11284,
+      "t_start_s": 13825.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221125",
+      "piece": 0,
+      "start": 11284,
+      "end": 13342,
+      "t_start_s": 710.0,
+      "t_end_s": 11000.0
+    },
+    {
+      "recording": "i24_20221125",
+      "piece": 1,
+      "start": 13342,
+      "end": 19042,
+      "t_start_s": 11090.0,
+      "t_end_s": 39590.0
+    },
+    {
+      "recording": "i24_20221128",
+      "piece": 0,
+      "start": 19042,
+      "end": 21869,
+      "t_start_s": 255.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221129",
+      "piece": 0,
+      "start": 21869,
+      "end": 24672,
+      "t_start_s": 375.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221130",
+      "piece": 0,
+      "start": 24672,
+      "end": 25660,
+      "t_start_s": 1130.0,
+      "t_end_s": 6070.0
+    },
+    {
+      "recording": "i24_20221130",
+      "piece": 1,
+      "start": 25660,
+      "end": 25809,
+      "t_start_s": 6085.0,
+      "t_end_s": 6830.0
+    },
+    {
+      "recording": "i24_20221130",
+      "piece": 2,
+      "start": 25809,
+      "end": 25900,
+      "t_start_s": 6850.0,
+      "t_end_s": 7305.0
+    },
+    {
+      "recording": "i24_20221130",
+      "piece": 3,
+      "start": 25900,
+      "end": 26057,
+      "t_start_s": 7460.0,
+      "t_end_s": 8245.0
+    },
+    {
+      "recording": "i24_20221130",
+      "piece": 4,
+      "start": 26057,
+      "end": 26202,
+      "t_start_s": 8475.0,
+      "t_end_s": 9200.0
+    },
+    {
+      "recording": "i24_20221130",
+      "piece": 5,
+      "start": 26202,
+      "end": 26346,
+      "t_start_s": 9855.0,
+      "t_end_s": 10575.0
+    },
+    {
+      "recording": "i24_20221130",
+      "piece": 6,
+      "start": 26346,
+      "end": 27104,
+      "t_start_s": 10600.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221201",
+      "piece": 0,
+      "start": 27104,
+      "end": 29902,
+      "t_start_s": 400.0,
+      "t_end_s": 14390.0
+    },
+    {
+      "recording": "i24_20221202",
+      "piece": 0,
+      "start": 29902,
+      "end": 29933,
+      "t_start_s": 1240.0,
+      "t_end_s": 1395.0
+    },
+    {
+      "recording": "i24_20221202",
+      "piece": 1,
+      "start": 29933,
+      "end": 32529,
+      "t_start_s": 1410.0,
+      "t_end_s": 14390.0
+    }
+  ],
+  "recordings": {
+    "i24_20221121": {
+      "date": "2022-11-21",
+      "time_origin": "2022-11-21T05:59:59.900-06:00",
+      "observed_length_share": 0.9322
+    },
+    "i24_20221122": {
+      "date": "2022-11-22",
+      "time_origin": "2022-11-22T05:59:59.900-06:00",
+      "observed_length_share": 0.9281
+    },
+    "i24_20221123": {
+      "date": "2022-11-23",
+      "time_origin": "2022-11-23T05:59:59.900-06:00",
+      "observed_length_share": 0.9304
+    },
+    "i24_20221124": {
+      "date": "2022-11-24",
+      "time_origin": "2022-11-24T05:59:59.900-06:00",
+      "observed_length_share": 0.9446
+    },
+    "i24_20221125": {
+      "date": "2022-11-25",
+      "time_origin": "2022-11-25T06:00:03.700-06:00",
+      "observed_length_share": 0.941
+    },
+    "i24_20221128": {
+      "date": "2022-11-28",
+      "time_origin": "2022-11-28T05:59:59.900-06:00",
+      "observed_length_share": 0.9275
+    },
+    "i24_20221129": {
+      "date": "2022-11-29",
+      "time_origin": "2022-11-29T05:59:59.900-06:00",
+      "observed_length_share": 0.9322
+    },
+    "i24_20221130": {
+      "date": "2022-11-30",
+      "time_origin": "2022-11-30T05:59:59.900-06:00",
+      "observed_length_share": 0.9264
+    },
+    "i24_20221201": {
+      "date": "2022-12-01",
+      "time_origin": "2022-12-01T05:59:59.900-06:00",
+      "observed_length_share": 0.9329
+    },
+    "i24_20221202": {
+      "date": "2022-12-02",
+      "time_origin": "2022-12-02T05:59:59.900-06:00",
+      "observed_length_share": 0.9263
+    }
+  },
+  "coverage_trim": {
+    "i24_20221121": {
+      "bins": 2878,
+      "kept_bins": 2878,
+      "removed_seconds": 0.0
+    },
+    "i24_20221122": {
+      "bins": 2878,
+      "kept_bins": 2878,
+      "removed_seconds": 0.0
+    },
+    "i24_20221123": {
+      "bins": 2878,
+      "kept_bins": 2878,
+      "removed_seconds": 0.0
+    },
+    "i24_20221124": {
+      "bins": 2878,
+      "kept_bins": 2650,
+      "removed_seconds": 1140.0
+    },
+    "i24_20221125": {
+      "bins": 7918,
+      "kept_bins": 7758,
+      "removed_seconds": 800.0
+    },
+    "i24_20221128": {
+      "bins": 2878,
+      "kept_bins": 2827,
+      "removed_seconds": 255.0
+    },
+    "i24_20221129": {
+      "bins": 2878,
+      "kept_bins": 2803,
+      "removed_seconds": 375.0
+    },
+    "i24_20221130": {
+      "bins": 2878,
+      "kept_bins": 2432,
+      "removed_seconds": 2230.0
+    },
+    "i24_20221201": {
+      "bins": 2878,
+      "kept_bins": 2798,
+      "removed_seconds": 400.0
+    },
+    "i24_20221202": {
+      "bins": 2878,
+      "kept_bins": 2627,
+      "removed_seconds": 1255.0
+    }
+  },
+  "network": {
+    "file": "preprocessing/i24/network/edges.geojson",
+    "edges_total": 71,
+    "nodes_selected": 70
+  },
+  "assignment_stats": {
+    "i24_20221121": {
+      "fragments": 830366,
+      "parked_fragments": 63720,
+      "direction_label_differs": 10740,
+      "samples_mainline": 53898465,
+      "samples_ramp": 1687426,
+      "samples_outside_network": 1414757,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 1191,
+          "fragments_by_start_or_end": 44,
+          "excluded_through_breaks": 6,
+          "points": 19646
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 308,
+          "fragments_by_start_or_end": 22386,
+          "excluded_through_breaks": 1887,
+          "points": 1082561
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1500,
+          "fragments_by_start_or_end": 2029,
+          "excluded_through_breaks": 116,
+          "points": 144414
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 3127,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 32840
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1327,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 25943
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 2007,
+          "fragments_by_start_or_end": 1697,
+          "excluded_through_breaks": 37,
+          "points": 66065
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 190,
+          "fragments_by_start_or_end": 2661,
+          "excluded_through_breaks": 283,
+          "points": 57695
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1613,
+          "fragments_by_start_or_end": 631,
+          "excluded_through_breaks": 40,
+          "points": 64314
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 297,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 2719
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 1832,
+          "fragments_by_start_or_end": 57,
+          "excluded_through_breaks": 4,
+          "points": 38269
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 6205,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 152960
+        }
+      }
+    },
+    "i24_20221122": {
+      "fragments": 771946,
+      "parked_fragments": 28313,
+      "direction_label_differs": 8907,
+      "samples_mainline": 48448224,
+      "samples_ramp": 1255867,
+      "samples_outside_network": 720928,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 1120,
+          "fragments_by_start_or_end": 45,
+          "excluded_through_breaks": 5,
+          "points": 18952
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 447,
+          "fragments_by_start_or_end": 18531,
+          "excluded_through_breaks": 1253,
+          "points": 637668
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1604,
+          "fragments_by_start_or_end": 2025,
+          "excluded_through_breaks": 115,
+          "points": 150277
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 2586,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 22715
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1638,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 37346
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 1893,
+          "fragments_by_start_or_end": 1757,
+          "excluded_through_breaks": 61,
+          "points": 76369
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 237,
+          "fragments_by_start_or_end": 2668,
+          "excluded_through_breaks": 266,
+          "points": 57028
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1497,
+          "fragments_by_start_or_end": 514,
+          "excluded_through_breaks": 37,
+          "points": 56973
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 283,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 2901
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 1979,
+          "fragments_by_start_or_end": 44,
+          "excluded_through_breaks": 1,
+          "points": 39340
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 6485,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 156298
+        }
+      }
+    },
+    "i24_20221123": {
+      "fragments": 606409,
+      "parked_fragments": 8023,
+      "direction_label_differs": 3907,
+      "samples_mainline": 35493176,
+      "samples_ramp": 862890,
+      "samples_outside_network": 222395,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 851,
+          "fragments_by_start_or_end": 24,
+          "excluded_through_breaks": 4,
+          "points": 13534
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 343,
+          "fragments_by_start_or_end": 13229,
+          "excluded_through_breaks": 618,
+          "points": 365236
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1403,
+          "fragments_by_start_or_end": 1620,
+          "excluded_through_breaks": 75,
+          "points": 115792
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 1819,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 8699
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1743,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 27799
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 1620,
+          "fragments_by_start_or_end": 1740,
+          "excluded_through_breaks": 39,
+          "points": 61715
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 200,
+          "fragments_by_start_or_end": 2291,
+          "excluded_through_breaks": 197,
+          "points": 51232
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1299,
+          "fragments_by_start_or_end": 508,
+          "excluded_through_breaks": 40,
+          "points": 48600
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 280,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 2604
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 1525,
+          "fragments_by_start_or_end": 37,
+          "excluded_through_breaks": 0,
+          "points": 29946
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 5547,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 137733
+        }
+      }
+    },
+    "i24_20221124": {
+      "fragments": 223092,
+      "parked_fragments": 1855,
+      "direction_label_differs": 1459,
+      "samples_mainline": 13366983,
+      "samples_ramp": 335178,
+      "samples_outside_network": 123083,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 504,
+          "fragments_by_start_or_end": 7,
+          "excluded_through_breaks": 3,
+          "points": 8848
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 188,
+          "fragments_by_start_or_end": 4782,
+          "excluded_through_breaks": 218,
+          "points": 142276
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 453,
+          "fragments_by_start_or_end": 541,
+          "excluded_through_breaks": 11,
+          "points": 36511
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 546,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 2264
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 605,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 8032
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 877,
+          "fragments_by_start_or_end": 493,
+          "excluded_through_breaks": 11,
+          "points": 21839
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 67,
+          "fragments_by_start_or_end": 937,
+          "excluded_through_breaks": 39,
+          "points": 24513
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 401,
+          "fragments_by_start_or_end": 99,
+          "excluded_through_breaks": 5,
+          "points": 15077
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 89,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 921
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 562,
+          "fragments_by_start_or_end": 11,
+          "excluded_through_breaks": 0,
+          "points": 11754
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 2318,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 63143
+        }
+      }
+    },
+    "i24_20221125": {
+      "fragments": 1200505,
+      "parked_fragments": 5301,
+      "direction_label_differs": 4202,
+      "samples_mainline": 70196545,
+      "samples_ramp": 2024100,
+      "samples_outside_network": 337238,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 3302,
+          "fragments_by_start_or_end": 7,
+          "excluded_through_breaks": 3,
+          "points": 57441
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 399,
+          "fragments_by_start_or_end": 30600,
+          "excluded_through_breaks": 1342,
+          "points": 797084
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 3386,
+          "fragments_by_start_or_end": 3338,
+          "excluded_through_breaks": 138,
+          "points": 270079
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 3252,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 14477
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 4128,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 66817
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 4910,
+          "fragments_by_start_or_end": 2428,
+          "excluded_through_breaks": 23,
+          "points": 116395
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 538,
+          "fragments_by_start_or_end": 5618,
+          "excluded_through_breaks": 418,
+          "points": 136052
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 3002,
+          "fragments_by_start_or_end": 624,
+          "excluded_through_breaks": 49,
+          "points": 112193
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 573,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 5861
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 4631,
+          "fragments_by_start_or_end": 38,
+          "excluded_through_breaks": 3,
+          "points": 88159
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 13664,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 359542
+        }
+      }
+    },
+    "i24_20221128": {
+      "fragments": 753697,
+      "parked_fragments": 26773,
+      "direction_label_differs": 6768,
+      "samples_mainline": 47540631,
+      "samples_ramp": 996794,
+      "samples_outside_network": 698335,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 1487,
+          "fragments_by_start_or_end": 9,
+          "excluded_through_breaks": 5,
+          "points": 28206
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 142,
+          "fragments_by_start_or_end": 9767,
+          "excluded_through_breaks": 792,
+          "points": 358865
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1615,
+          "fragments_by_start_or_end": 2014,
+          "excluded_through_breaks": 105,
+          "points": 154776
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 2564,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 25256
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1680,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 37436
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 2454,
+          "fragments_by_start_or_end": 1182,
+          "excluded_through_breaks": 42,
+          "points": 76128
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 265,
+          "fragments_by_start_or_end": 3194,
+          "excluded_through_breaks": 258,
+          "points": 62126
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1542,
+          "fragments_by_start_or_end": 272,
+          "excluded_through_breaks": 34,
+          "points": 57701
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 383,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 3296
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 2151,
+          "fragments_by_start_or_end": 14,
+          "excluded_through_breaks": 0,
+          "points": 41406
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 6117,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 151598
+        }
+      }
+    },
+    "i24_20221129": {
+      "fragments": 830415,
+      "parked_fragments": 48610,
+      "direction_label_differs": 11524,
+      "samples_mainline": 54427795,
+      "samples_ramp": 1104616,
+      "samples_outside_network": 1077412,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 928,
+          "fragments_by_start_or_end": 31,
+          "excluded_through_breaks": 10,
+          "points": 15062
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 294,
+          "fragments_by_start_or_end": 11354,
+          "excluded_through_breaks": 871,
+          "points": 482889
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1525,
+          "fragments_by_start_or_end": 2182,
+          "excluded_through_breaks": 136,
+          "points": 146905
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 2781,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 39823
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1297,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 20071
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 1900,
+          "fragments_by_start_or_end": 1781,
+          "excluded_through_breaks": 66,
+          "points": 78719
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 239,
+          "fragments_by_start_or_end": 2883,
+          "excluded_through_breaks": 233,
+          "points": 61596
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1610,
+          "fragments_by_start_or_end": 453,
+          "excluded_through_breaks": 36,
+          "points": 60586
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 425,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 3079
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 2137,
+          "fragments_by_start_or_end": 19,
+          "excluded_through_breaks": 0,
+          "points": 43532
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 6432,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 152354
+        }
+      }
+    },
+    "i24_20221130": {
+      "fragments": 816694,
+      "parked_fragments": 45771,
+      "direction_label_differs": 13761,
+      "samples_mainline": 53028914,
+      "samples_ramp": 1100797,
+      "samples_outside_network": 1048493,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 1104,
+          "fragments_by_start_or_end": 44,
+          "excluded_through_breaks": 4,
+          "points": 22464
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 425,
+          "fragments_by_start_or_end": 11152,
+          "excluded_through_breaks": 930,
+          "points": 467608
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1534,
+          "fragments_by_start_or_end": 2315,
+          "excluded_through_breaks": 124,
+          "points": 160159
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 2677,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 34451
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1367,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 27920
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 1951,
+          "fragments_by_start_or_end": 1716,
+          "excluded_through_breaks": 81,
+          "points": 91114
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 165,
+          "fragments_by_start_or_end": 2576,
+          "excluded_through_breaks": 240,
+          "points": 54273
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1561,
+          "fragments_by_start_or_end": 431,
+          "excluded_through_breaks": 25,
+          "points": 60964
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 397,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 2602
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 1933,
+          "fragments_by_start_or_end": 34,
+          "excluded_through_breaks": 1,
+          "points": 35251
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 6008,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 143991
+        }
+      }
+    },
+    "i24_20221201": {
+      "fragments": 813063,
+      "parked_fragments": 43694,
+      "direction_label_differs": 12296,
+      "samples_mainline": 53014687,
+      "samples_ramp": 1164703,
+      "samples_outside_network": 1083426,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 1370,
+          "fragments_by_start_or_end": 32,
+          "excluded_through_breaks": 7,
+          "points": 27742
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 310,
+          "fragments_by_start_or_end": 10971,
+          "excluded_through_breaks": 951,
+          "points": 457135
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1587,
+          "fragments_by_start_or_end": 2263,
+          "excluded_through_breaks": 111,
+          "points": 153990
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 2759,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 35131
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1420,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 22336
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 2484,
+          "fragments_by_start_or_end": 1574,
+          "excluded_through_breaks": 73,
+          "points": 95263
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 212,
+          "fragments_by_start_or_end": 2697,
+          "excluded_through_breaks": 230,
+          "points": 58425
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1571,
+          "fragments_by_start_or_end": 405,
+          "excluded_through_breaks": 26,
+          "points": 81972
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 422,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 2931
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 2044,
+          "fragments_by_start_or_end": 14,
+          "excluded_through_breaks": 1,
+          "points": 40623
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 6926,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 189155
+        }
+      }
+    },
+    "i24_20221202": {
+      "fragments": 729268,
+      "parked_fragments": 24874,
+      "direction_label_differs": 8290,
+      "samples_mainline": 45322200,
+      "samples_ramp": 947965,
+      "samples_outside_network": 638247,
+      "ramps": {
+        "wb_OH_off": {
+          "fragments_via_ramp_itself": 1460,
+          "fragments_by_start_or_end": 10,
+          "excluded_through_breaks": 2,
+          "points": 29367
+        },
+        "wb_OH_on": {
+          "fragments_via_ramp_itself": 392,
+          "fragments_by_start_or_end": 8081,
+          "excluded_through_breaks": 687,
+          "points": 300276
+        },
+        "wb_HH_off": {
+          "fragments_via_ramp_itself": 1704,
+          "fragments_by_start_or_end": 2089,
+          "excluded_through_breaks": 103,
+          "points": 158168
+        },
+        "wb_HH_on": {
+          "fragments_via_ramp_itself": 2389,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 21368
+        },
+        "wb_BR_off": {
+          "fragments_via_ramp_itself": 1548,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 35515
+        },
+        "wb_BR_on": {
+          "fragments_via_ramp_itself": 2197,
+          "fragments_by_start_or_end": 1293,
+          "excluded_through_breaks": 56,
+          "points": 75768
+        },
+        "eb_OH_off": {
+          "fragments_via_ramp_itself": 260,
+          "fragments_by_start_or_end": 3315,
+          "excluded_through_breaks": 255,
+          "points": 67103
+        },
+        "eb_HH_on": {
+          "fragments_via_ramp_itself": 1567,
+          "fragments_by_start_or_end": 422,
+          "excluded_through_breaks": 36,
+          "points": 57041
+        },
+        "eb_HH_off_B": {
+          "fragments_via_ramp_itself": 490,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 3380
+        },
+        "eb_HH_off_A": {
+          "fragments_via_ramp_itself": 2151,
+          "fragments_by_start_or_end": 11,
+          "excluded_through_breaks": 0,
+          "points": 40283
+        },
+        "eb_BR_on": {
+          "fragments_via_ramp_itself": 6405,
+          "fragments_by_start_or_end": 0,
+          "excluded_through_breaks": 0,
+          "points": 159696
+        }
+      }
+    }
+  },
+  "ramp_areas": [
+    {
+      "ramp": "wb_OH_off",
+      "direction": "WB",
+      "kind": "off",
+      "name": "WB off-ramp Old Hickory Blvd",
+      "landmark_start": 62.69,
+      "landmark_end": 62.75,
+      "osm_from": 62.6129,
+      "osm_to": 62.703,
+      "ramp_from": 62.5508,
+      "ramp_to": 62.703,
+      "area_from": 62.5508,
+      "area_to": 62.75,
+      "junction_mi": 62.703,
+      "kept": true
+    },
+    {
+      "ramp": "wb_OH_on",
+      "direction": "WB",
+      "kind": "on",
+      "name": "WB on-ramp Old Hickory Blvd",
+      "landmark_start": 62.29,
+      "landmark_end": 61.51,
+      "osm_from": 62.2868,
+      "osm_to": 62.4744,
+      "ramp_from": 62.2868,
+      "ramp_to": 62.4744,
+      "area_from": 61.51,
+      "area_to": 62.4744,
+      "junction_mi": 62.2868,
+      "kept": true
+    },
+    {
+      "ramp": "wb_HH_off",
+      "direction": "WB",
+      "kind": "off",
+      "name": "WB off-ramp Hickory Hollow Pkwy",
+      "landmark_start": 60.52,
+      "landmark_end": 60.21,
+      "osm_from": 60.1762,
+      "osm_to": 60.2407,
+      "ramp_from": 60.1762,
+      "ramp_to": 60.2407,
+      "area_from": 60.1762,
+      "area_to": 60.52,
+      "junction_mi": 60.2407,
+      "kept": true
+    },
+    {
+      "ramp": "wb_HH_on",
+      "direction": "WB",
+      "kind": "on",
+      "name": "WB on-ramp Hickory Hollow Pkwy",
+      "landmark_start": 59.89,
+      "landmark_end": NaN,
+      "osm_from": 59.8897,
+      "osm_to": 59.9307,
+      "ramp_from": 59.8897,
+      "ramp_to": 59.9307,
+      "area_from": 59.8897,
+      "area_to": 59.9307,
+      "junction_mi": 59.8897,
+      "kept": true
+    },
+    {
+      "ramp": "wb_BR_off",
+      "direction": "WB",
+      "kind": "off",
+      "name": "WB off-ramp Bell Rd",
+      "landmark_start": 59.54,
+      "landmark_end": NaN,
+      "osm_from": 59.4909,
+      "osm_to": 59.542,
+      "ramp_from": 59.4909,
+      "ramp_to": 59.542,
+      "area_from": 59.4909,
+      "area_to": 59.542,
+      "junction_mi": 59.542,
+      "kept": true
+    },
+    {
+      "ramp": "wb_BR_on",
+      "direction": "WB",
+      "kind": "on",
+      "name": "WB on-ramp Bell Rd",
+      "landmark_start": 59.28,
+      "landmark_end": 59.09,
+      "osm_from": 59.2894,
+      "osm_to": 59.3294,
+      "ramp_from": 59.2894,
+      "ramp_to": 59.3294,
+      "area_from": 59.09,
+      "area_to": 59.3294,
+      "junction_mi": 59.2894,
+      "kept": true
+    },
+    {
+      "ramp": "eb_OH_on",
+      "direction": "EB",
+      "kind": "on",
+      "name": "EB on-ramp Old Hickory Blvd",
+      "landmark_start": 62.86,
+      "landmark_end": 63.07,
+      "osm_from": 62.6761,
+      "osm_to": 62.9073,
+      "ramp_from": 62.6699,
+      "ramp_to": 62.9073,
+      "area_from": 62.6699,
+      "area_to": 63.07,
+      "junction_mi": 62.9073,
+      "kept": false
+    },
+    {
+      "ramp": "eb_OH_off",
+      "direction": "EB",
+      "kind": "off",
+      "name": "EB off-ramp Old Hickory Blvd",
+      "landmark_start": 61.95,
+      "landmark_end": 62.33,
+      "osm_from": 62.3161,
+      "osm_to": 62.4356,
+      "ramp_from": 62.3161,
+      "ramp_to": 62.4356,
+      "area_from": 61.95,
+      "area_to": 62.4356,
+      "junction_mi": 62.3161,
+      "kept": true
+    },
+    {
+      "ramp": "eb_HH_on",
+      "direction": "EB",
+      "kind": "on",
+      "name": "EB on-ramp Hickory Hollow Pkwy",
+      "landmark_start": 60.43,
+      "landmark_end": 60.7,
+      "osm_from": 60.3523,
+      "osm_to": 60.4689,
+      "ramp_from": 60.3523,
+      "ramp_to": 60.4689,
+      "area_from": 60.3523,
+      "area_to": 60.7,
+      "junction_mi": 60.4689,
+      "kept": true
+    },
+    {
+      "ramp": "eb_HH_off_B",
+      "direction": "EB",
+      "kind": "off",
+      "name": "EB off-ramp Hickory Hollow Pkwy (B)",
+      "landmark_start": 60.19,
+      "landmark_end": NaN,
+      "osm_from": 60.1886,
+      "osm_to": 60.2331,
+      "ramp_from": 60.1886,
+      "ramp_to": 60.2331,
+      "area_from": 60.1886,
+      "area_to": 60.2331,
+      "junction_mi": 60.1886,
+      "kept": true
+    },
+    {
+      "ramp": "eb_HH_off_A",
+      "direction": "EB",
+      "kind": "off",
+      "name": "EB off-ramp Hickory Hollow Pkwy (A)",
+      "landmark_start": 59.83,
+      "landmark_end": 59.86,
+      "osm_from": 59.8477,
+      "osm_to": 59.938,
+      "ramp_from": 59.8477,
+      "ramp_to": 59.938,
+      "area_from": 59.83,
+      "area_to": 59.938,
+      "junction_mi": 59.8477,
+      "kept": true
+    },
+    {
+      "ramp": "eb_BR_on",
+      "direction": "EB",
+      "kind": "on",
+      "name": "EB on-ramp Bell Rd",
+      "landmark_start": 59.65,
+      "landmark_end": NaN,
+      "osm_from": 59.4703,
+      "osm_to": 59.6699,
+      "ramp_from": 59.4703,
+      "ramp_to": 59.6699,
+      "area_from": 59.4703,
+      "area_to": 59.6699,
+      "junction_mi": 59.6699,
+      "kept": true
+    },
+    {
+      "ramp": "eb_BR_off",
+      "direction": "EB",
+      "kind": "off",
+      "name": "EB off-ramp Bell Rd",
+      "landmark_start": 59.12,
+      "landmark_end": 59.27,
+      "osm_from": 59.2739,
+      "osm_to": 59.3153,
+      "ramp_from": 59.2739,
+      "ramp_to": 59.3153,
+      "area_from": 59.12,
+      "area_to": 59.3153,
+      "junction_mi": 59.2739,
+      "kept": false
+    }
+  ],
+  "config": {
+    "dataset": "i24",
+    "paths": {
+      "raw_dir": "data/raw/i24",
+      "interim_dir": "data/interim/i24",
+      "output_dir": "data/processed/i24",
+      "network": "preprocessing/i24/network/edges.geojson",
+      "ramp_areas": "preprocessing/i24/network/ramp_areas.csv",
+      "raw_checksums": "preprocessing/i24/raw_checksums.sha256",
+      "expected_outputs": "preprocessing/i24/expected_outputs.json"
+    },
+    "recordings": {
+      "i24_20221121": "637b023440527bf2daa5932f__post1.zip",
+      "i24_20221122": "637c399add50d54aa5af0cf4__post2.zip",
+      "i24_20221123": "637d8ea678f0cb97981425dd__post3.zip",
+      "i24_20221124": "637f0d5f78f0cb97981425de__post4.zip",
+      "i24_20221125": "6380728cdd50d54aa5af0cf5__post5.zip",
+      "i24_20221128": "638450a3dd50d54aa5af0cf6__post8.zip",
+      "i24_20221129": "63858a2cfb3ff533c12df166__post9.zip",
+      "i24_20221130": "6386d89efb3ff533c12df167__post10.zip",
+      "i24_20221201": "63882be478f0cb97981425df__post11.zip",
+      "i24_20221202": "63898d48d430891009401330__post12.zip"
+    },
+    "area": {
+      "metric_crs": "+proj=tmerc +lat_0=0 +lon_0=0 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs"
+    },
+    "sampling": {
+      "matching_hz": 5,
+      "bin_seconds": 5,
+      "exclude_types": [],
+      "parked_max_displacement_m": 10,
+      "ramp_zone_m": 22.5
+    },
+    "ramps": {
+      "through_lanes_m": 18.0,
+      "view_m": 38.0,
+      "osm_search_mi": 0.3,
+      "osm_gap_mi": 0.02,
+      "osm_attach_mi": 0.05,
+      "extend_background": 5.0,
+      "extend_share": 0.25,
+      "background_mi": {
+        "WB": [
+          60.9,
+          61.4
+        ],
+        "EB": [
+          61.0,
+          61.4
+        ]
+      },
+      "stitch_gap_s": [
+        -2.0,
+        3.0
+      ],
+      "stitch_along_m": 25.0,
+      "stitch_lateral_m": 2.5,
+      "max_step_s": 1.0
+    },
+    "camera_gaps": {
+      "cell_m": 10.0,
+      "factor": 0.85,
+      "min_observed_m": 20.0
+    },
+    "coverage": {
+      "zone_m": 402.0,
+      "window_s": 60.0,
+      "active_share": 0.5,
+      "margin_bins": 1,
+      "min_piece_bins": 24
+    },
+    "free_flow": {
+      "percentile": 85,
+      "min_vehicle_seconds": 1.0,
+      "min_bins": 20
+    },
+    "workers": 3
+  }
+}

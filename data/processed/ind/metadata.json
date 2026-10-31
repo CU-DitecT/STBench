@@ -1,0 +1,345 @@
+{
+  "dataset": "inD location 2 (Aachen, Bismarckstra\u00dfe / Schlossstra\u00dfe / Rehmannstra\u00dfe)",
+  "shape": [
+    14547,
+    8,
+    3
+  ],
+  "features": [
+    "average_vehicle_count",
+    "flow_veh_per_h",
+    "speed_kmh"
+  ],
+  "speed_fill": "none: speed is NaN where observed_mask is False (no vehicle on the segment)",
+  "free_flow_kmh": "nodes.csv reference only, not applied",
+  "bin_seconds": 1,
+  "sample_hz": 5,
+  "recording_boundaries": [
+    {
+      "recording": "ind18",
+      "piece": 0,
+      "start": 0,
+      "end": 1119,
+      "t_start_s": 0.0,
+      "t_end_s": 1119.0
+    },
+    {
+      "recording": "ind19",
+      "piece": 0,
+      "start": 1119,
+      "end": 2112,
+      "t_start_s": 0.0,
+      "t_end_s": 993.0
+    },
+    {
+      "recording": "ind20",
+      "piece": 0,
+      "start": 2112,
+      "end": 3413,
+      "t_start_s": 0.0,
+      "t_end_s": 1301.0
+    },
+    {
+      "recording": "ind21",
+      "piece": 0,
+      "start": 3413,
+      "end": 4657,
+      "t_start_s": 0.0,
+      "t_end_s": 1244.0
+    },
+    {
+      "recording": "ind22",
+      "piece": 0,
+      "start": 4657,
+      "end": 5888,
+      "t_start_s": 0.0,
+      "t_end_s": 1231.0
+    },
+    {
+      "recording": "ind23",
+      "piece": 0,
+      "start": 5888,
+      "end": 7151,
+      "t_start_s": 0.0,
+      "t_end_s": 1263.0
+    },
+    {
+      "recording": "ind24",
+      "piece": 0,
+      "start": 7151,
+      "end": 8105,
+      "t_start_s": 0.0,
+      "t_end_s": 954.0
+    },
+    {
+      "recording": "ind25",
+      "piece": 0,
+      "start": 8105,
+      "end": 9352,
+      "t_start_s": 0.0,
+      "t_end_s": 1247.0
+    },
+    {
+      "recording": "ind26",
+      "piece": 0,
+      "start": 9352,
+      "end": 10651,
+      "t_start_s": 0.0,
+      "t_end_s": 1299.0
+    },
+    {
+      "recording": "ind27",
+      "piece": 0,
+      "start": 10651,
+      "end": 11979,
+      "t_start_s": 0.0,
+      "t_end_s": 1328.0
+    },
+    {
+      "recording": "ind28",
+      "piece": 0,
+      "start": 11979,
+      "end": 13248,
+      "t_start_s": 0.0,
+      "t_end_s": 1269.0
+    },
+    {
+      "recording": "ind29",
+      "piece": 0,
+      "start": 13248,
+      "end": 14547,
+      "t_start_s": 0.0,
+      "t_end_s": 1299.0
+    }
+  ],
+  "recordings": {
+    "ind18": {
+      "recording_id": 18,
+      "weekday": "tuesday",
+      "start_hour": 16,
+      "duration_s": 1119.64
+    },
+    "ind19": {
+      "recording_id": 19,
+      "weekday": "tuesday",
+      "start_hour": 16,
+      "duration_s": 993.44
+    },
+    "ind20": {
+      "recording_id": 20,
+      "weekday": "tuesday",
+      "start_hour": 16,
+      "duration_s": 1301.72
+    },
+    "ind21": {
+      "recording_id": 21,
+      "weekday": "tuesday",
+      "start_hour": 17,
+      "duration_s": 1244.28
+    },
+    "ind22": {
+      "recording_id": 22,
+      "weekday": "tuesday",
+      "start_hour": 17,
+      "duration_s": 1231.64
+    },
+    "ind23": {
+      "recording_id": 23,
+      "weekday": "tuesday",
+      "start_hour": 18,
+      "duration_s": 1263.92
+    },
+    "ind24": {
+      "recording_id": 24,
+      "weekday": "tuesday",
+      "start_hour": 18,
+      "duration_s": 954.92
+    },
+    "ind25": {
+      "recording_id": 25,
+      "weekday": "wednesday",
+      "start_hour": 16,
+      "duration_s": 1247.8
+    },
+    "ind26": {
+      "recording_id": 26,
+      "weekday": "wednesday",
+      "start_hour": 16,
+      "duration_s": 1299.28
+    },
+    "ind27": {
+      "recording_id": 27,
+      "weekday": "wednesday",
+      "start_hour": 17,
+      "duration_s": 1328.28
+    },
+    "ind28": {
+      "recording_id": 28,
+      "weekday": "wednesday",
+      "start_hour": 17,
+      "duration_s": 1269.4
+    },
+    "ind29": {
+      "recording_id": 29,
+      "weekday": "wednesday",
+      "start_hour": 17,
+      "duration_s": 1299.32
+    }
+  },
+  "excluded_recordings": {},
+  "excluded_vehicle_types": [
+    "bicycle",
+    "pedestrian"
+  ],
+  "network": {
+    "file": "preprocessing/ind/network/edges.geojson",
+    "edges_total": 8,
+    "nodes_selected": 8
+  },
+  "config": {
+    "dataset": "ind",
+    "paths": {
+      "raw_dir": "data/raw/ind",
+      "interim_dir": "data/interim/ind",
+      "output_dir": "data/processed/ind",
+      "network": "preprocessing/ind/network/edges.geojson",
+      "raw_checksums": "preprocessing/ind/raw_checksums.sha256",
+      "expected_outputs": "preprocessing/ind/expected_outputs.json"
+    },
+    "recordings": {
+      "location_id": 2,
+      "exclude": {}
+    },
+    "area": {
+      "metric_crs": "EPSG:25832"
+    },
+    "sampling": {
+      "matching_hz": 5,
+      "bin_seconds": 1,
+      "exclude_types": [
+        "pedestrian",
+        "bicycle"
+      ],
+      "parked_max_displacement_m": 10
+    },
+    "matching": {
+      "max_distance_m": 20,
+      "heading_tolerance_deg": 45,
+      "heading_window_s": 1.0,
+      "glitch_window_s": 3.0,
+      "intersection_relabel_s": 9.0,
+      "bridge_factor": 2.0,
+      "bridge_slack_m": 20.0
+    },
+    "drift_check": {
+      "cell_m": 3.0,
+      "moving_kmh": 10.0,
+      "orphan_share": 0.01,
+      "on_road_share": 0.5,
+      "on_road_m": 8.0
+    },
+    "clipping": {
+      "moving_kmh": 5.0,
+      "quantiles": [
+        0.01,
+        0.99
+      ],
+      "min_samples": 30,
+      "snap_m": 10.0,
+      "snap_fraction": 0.1,
+      "min_observed_m": 20.0
+    },
+    "free_flow": {
+      "percentile": 85,
+      "min_vehicle_seconds": 1.0,
+      "min_bins": 100
+    },
+    "workers": 6
+  },
+  "drift_check": [
+    {
+      "recording": "ind18",
+      "moving_points": 3044,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind19",
+      "moving_points": 2774,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind20",
+      "moving_points": 4029,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind21",
+      "moving_points": 4266,
+      "orphan_share": 0.0007032348804500703,
+      "orphan_on_road_share": 0.0,
+      "drifted": false
+    },
+    {
+      "recording": "ind22",
+      "moving_points": 4756,
+      "orphan_share": 0.00021026072329688813,
+      "orphan_on_road_share": 1.0,
+      "drifted": false
+    },
+    {
+      "recording": "ind23",
+      "moving_points": 4574,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind24",
+      "moving_points": 3093,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind25",
+      "moving_points": 4132,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind26",
+      "moving_points": 4913,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind27",
+      "moving_points": 4760,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind28",
+      "moving_points": 4782,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    },
+    {
+      "recording": "ind29",
+      "moving_points": 5120,
+      "orphan_share": 0.0,
+      "orphan_on_road_share": NaN,
+      "drifted": false
+    }
+  ]
+}

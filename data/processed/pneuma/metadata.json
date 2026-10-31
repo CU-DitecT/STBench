@@ -1,0 +1,506 @@
+{
+  "dataset": "pNEUMA (Athens), dX merged drones",
+  "shape": [
+    2644,
+    263,
+    3
+  ],
+  "features": [
+    "average_vehicle_count",
+    "flow_veh_per_h",
+    "speed_kmh"
+  ],
+  "speed_fill": "none: speed is NaN where observed_mask is False (no vehicle on the edge)",
+  "free_flow_kmh": "nodes.csv reference only, not applied",
+  "bin_seconds": 5,
+  "sample_hz": 5,
+  "recording_boundaries": [
+    {
+      "recording": "20181024_dX_0900_0930",
+      "piece": 0,
+      "start": 0,
+      "end": 176,
+      "t_start_s": 0.0,
+      "t_end_s": 880.0
+    },
+    {
+      "recording": "20181024_dX_0930_1000",
+      "piece": 0,
+      "start": 176,
+      "end": 339,
+      "t_start_s": 15.0,
+      "t_end_s": 830.0
+    },
+    {
+      "recording": "20181024_dX_1000_1030",
+      "piece": 0,
+      "start": 339,
+      "end": 491,
+      "t_start_s": 95.0,
+      "t_end_s": 855.0
+    },
+    {
+      "recording": "20181024_dX_1030_1100",
+      "piece": 0,
+      "start": 491,
+      "end": 565,
+      "t_start_s": 10.0,
+      "t_end_s": 380.0
+    },
+    {
+      "recording": "20181029_dX_0800_0830",
+      "piece": 0,
+      "start": 565,
+      "end": 710,
+      "t_start_s": 0.0,
+      "t_end_s": 725.0
+    },
+    {
+      "recording": "20181029_dX_0830_0900",
+      "piece": 0,
+      "start": 710,
+      "end": 854,
+      "t_start_s": 45.0,
+      "t_end_s": 765.0
+    },
+    {
+      "recording": "20181029_dX_0900_0930",
+      "piece": 0,
+      "start": 854,
+      "end": 991,
+      "t_start_s": 0.0,
+      "t_end_s": 685.0
+    },
+    {
+      "recording": "20181029_dX_0930_1000",
+      "piece": 0,
+      "start": 991,
+      "end": 1053,
+      "t_start_s": 0.0,
+      "t_end_s": 310.0
+    },
+    {
+      "recording": "20181029_dX_0930_1000",
+      "piece": 1,
+      "start": 1053,
+      "end": 1149,
+      "t_start_s": 385.0,
+      "t_end_s": 865.0
+    },
+    {
+      "recording": "20181029_dX_1000_1030",
+      "piece": 0,
+      "start": 1149,
+      "end": 1267,
+      "t_start_s": 0.0,
+      "t_end_s": 590.0
+    },
+    {
+      "recording": "20181030_dX_0800_0830",
+      "piece": 0,
+      "start": 1267,
+      "end": 1401,
+      "t_start_s": 20.0,
+      "t_end_s": 690.0
+    },
+    {
+      "recording": "20181030_dX_0830_0900",
+      "piece": 0,
+      "start": 1401,
+      "end": 1573,
+      "t_start_s": 0.0,
+      "t_end_s": 860.0
+    },
+    {
+      "recording": "20181030_dX_0900_0930",
+      "piece": 0,
+      "start": 1573,
+      "end": 1705,
+      "t_start_s": 280.0,
+      "t_end_s": 940.0
+    },
+    {
+      "recording": "20181030_dX_1000_1030",
+      "piece": 0,
+      "start": 1705,
+      "end": 1845,
+      "t_start_s": 55.0,
+      "t_end_s": 755.0
+    },
+    {
+      "recording": "20181101_dX_0800_0830",
+      "piece": 0,
+      "start": 1845,
+      "end": 1999,
+      "t_start_s": 60.0,
+      "t_end_s": 830.0
+    },
+    {
+      "recording": "20181101_dX_0830_0900",
+      "piece": 0,
+      "start": 1999,
+      "end": 2153,
+      "t_start_s": 55.0,
+      "t_end_s": 825.0
+    },
+    {
+      "recording": "20181101_dX_0900_0930",
+      "piece": 0,
+      "start": 2153,
+      "end": 2316,
+      "t_start_s": 20.0,
+      "t_end_s": 835.0
+    },
+    {
+      "recording": "20181101_dX_0930_1000",
+      "piece": 0,
+      "start": 2316,
+      "end": 2465,
+      "t_start_s": 10.0,
+      "t_end_s": 755.0
+    },
+    {
+      "recording": "20181101_dX_1000_1030",
+      "piece": 0,
+      "start": 2465,
+      "end": 2644,
+      "t_start_s": 0.0,
+      "t_end_s": 895.0
+    }
+  ],
+  "coverage_trim": {
+    "per_recording": {
+      "20181024_dX_0900_0930": {
+        "bins": 176,
+        "kept_bins": 176,
+        "removed_seconds": 0.0
+      },
+      "20181024_dX_0930_1000": {
+        "bins": 166,
+        "kept_bins": 163,
+        "removed_seconds": 15.0
+      },
+      "20181024_dX_1000_1030": {
+        "bins": 184,
+        "kept_bins": 152,
+        "removed_seconds": 160.0
+      },
+      "20181024_dX_1030_1100": {
+        "bins": 90,
+        "kept_bins": 74,
+        "removed_seconds": 80.0
+      },
+      "20181029_dX_0800_0830": {
+        "bins": 145,
+        "kept_bins": 145,
+        "removed_seconds": 0.0
+      },
+      "20181029_dX_0830_0900": {
+        "bins": 153,
+        "kept_bins": 144,
+        "removed_seconds": 45.0
+      },
+      "20181029_dX_0900_0930": {
+        "bins": 152,
+        "kept_bins": 137,
+        "removed_seconds": 75.0
+      },
+      "20181029_dX_0930_1000": {
+        "bins": 198,
+        "kept_bins": 158,
+        "removed_seconds": 200.0
+      },
+      "20181029_dX_1000_1030": {
+        "bins": 185,
+        "kept_bins": 118,
+        "removed_seconds": 335.0
+      },
+      "20181030_dX_0800_0830": {
+        "bins": 167,
+        "kept_bins": 134,
+        "removed_seconds": 165.0
+      },
+      "20181030_dX_0830_0900": {
+        "bins": 183,
+        "kept_bins": 172,
+        "removed_seconds": 55.0
+      },
+      "20181030_dX_0900_0930": {
+        "bins": 190,
+        "kept_bins": 132,
+        "removed_seconds": 290.0
+      },
+      "20181030_dX_1000_1030": {
+        "bins": 159,
+        "kept_bins": 140,
+        "removed_seconds": 95.0
+      },
+      "20181101_dX_0800_0830": {
+        "bins": 172,
+        "kept_bins": 154,
+        "removed_seconds": 90.0
+      },
+      "20181101_dX_0830_0900": {
+        "bins": 181,
+        "kept_bins": 154,
+        "removed_seconds": 135.0
+      },
+      "20181101_dX_0900_0930": {
+        "bins": 181,
+        "kept_bins": 163,
+        "removed_seconds": 90.0
+      },
+      "20181101_dX_0930_1000": {
+        "bins": 178,
+        "kept_bins": 149,
+        "removed_seconds": 145.0
+      },
+      "20181101_dX_1000_1030": {
+        "bins": 183,
+        "kept_bins": 179,
+        "removed_seconds": 20.0
+      }
+    },
+    "cell_m": 40.0,
+    "active_share": 0.5,
+    "factor": 0.9,
+    "margin_bins": 1,
+    "min_piece_bins": 24
+  },
+  "excluded_recordings": {
+    "20181024_dX_0830_0900": "drone misalignment: Akadimias/Panepistimiou tracks shifted ~30 m onto rooftops for the whole recording (drift check)",
+    "20181030_dX_0930_1000": "footprint hole: drone over Syntagma / Panepistimiou-Stadiou missing for the whole recording (25 veh*s on 24 arterials vs 50k-130k in every other recording)"
+  },
+  "excluded_vehicle_types": [
+    "Bicycle",
+    "Motorcycle",
+    "Pedestrian"
+  ],
+  "network": {
+    "file": "preprocessing/pneuma/network/edges.geojson",
+    "edges_total": 923,
+    "nodes_selected": 263
+  },
+  "config": {
+    "dataset": "pneuma",
+    "paths": {
+      "raw_dir": "data/raw/pneuma",
+      "interim_dir": "data/interim/pneuma",
+      "output_dir": "data/processed/pneuma",
+      "network": "preprocessing/pneuma/network/edges.geojson",
+      "raw_checksums": "preprocessing/pneuma/raw_checksums.sha256",
+      "expected_outputs": "preprocessing/pneuma/expected_outputs.json"
+    },
+    "recordings": {
+      "exclude": {
+        "20181024_dX_0830_0900": "drone misalignment: Akadimias/Panepistimiou tracks shifted ~30 m onto rooftops for the whole recording (drift check)",
+        "20181030_dX_0930_1000": "footprint hole: drone over Syntagma / Panepistimiou-Stadiou missing for the whole recording (25 veh*s on 24 arterials vs 50k-130k in every other recording)"
+      }
+    },
+    "area": {
+      "bbox": [
+        23.723,
+        37.975,
+        23.739,
+        37.993
+      ],
+      "metric_crs": "EPSG:2100"
+    },
+    "sampling": {
+      "matching_hz": 5,
+      "bin_seconds": 5,
+      "exclude_types": [
+        "Motorcycle",
+        "Bicycle",
+        "Pedestrian"
+      ],
+      "parked_max_displacement_m": 10
+    },
+    "matching": {
+      "max_distance_m": 20,
+      "heading_tolerance_deg": 45,
+      "heading_window_s": 1.0,
+      "glitch_window_s": 3.0,
+      "intersection_relabel_s": 9.0,
+      "bridge_factor": 2.0,
+      "bridge_slack_m": 20.0
+    },
+    "drift_check": {
+      "cell_m": 3.0,
+      "moving_kmh": 10.0,
+      "orphan_share": 0.01,
+      "on_road_share": 0.5,
+      "on_road_m": 8.0
+    },
+    "clipping": {
+      "moving_kmh": 5.0,
+      "quantiles": [
+        0.01,
+        0.99
+      ],
+      "min_samples": 30,
+      "snap_m": 10.0,
+      "snap_fraction": 0.1,
+      "min_observed_m": 20.0
+    },
+    "links": {
+      "min_vehicles": 5,
+      "largest_component_only": true
+    },
+    "coverage": {
+      "cell_m": 40.0,
+      "active_share": 0.5,
+      "factor": 0.9,
+      "margin_bins": 1,
+      "min_piece_bins": 24
+    },
+    "free_flow": {
+      "percentile": 85,
+      "min_vehicle_seconds": 1.0,
+      "min_bins": 20
+    },
+    "workers": 5
+  },
+  "drift_check": [
+    {
+      "recording": "20181024_dX_0830_0900",
+      "moving_points": 651928,
+      "orphan_share": 0.05702776993778454,
+      "orphan_on_road_share": 0.1015923395556512,
+      "drifted": true
+    },
+    {
+      "recording": "20181024_dX_0900_0930",
+      "moving_points": 733833,
+      "orphan_share": 8.857601116330283e-05,
+      "orphan_on_road_share": 0.24615384615384617,
+      "drifted": false
+    },
+    {
+      "recording": "20181024_dX_0930_1000",
+      "moving_points": 701764,
+      "orphan_share": 0.00025222154456483947,
+      "orphan_on_road_share": 0.655367231638418,
+      "drifted": false
+    },
+    {
+      "recording": "20181024_dX_1000_1030",
+      "moving_points": 733763,
+      "orphan_share": 0.0003693290612909073,
+      "orphan_on_road_share": 0.7970479704797048,
+      "drifted": false
+    },
+    {
+      "recording": "20181024_dX_1030_1100",
+      "moving_points": 357436,
+      "orphan_share": 0.00011470584943878065,
+      "orphan_on_road_share": 0.12195121951219512,
+      "drifted": false
+    },
+    {
+      "recording": "20181029_dX_0800_0830",
+      "moving_points": 518094,
+      "orphan_share": 0.00013318046532096491,
+      "orphan_on_road_share": 0.2898550724637681,
+      "drifted": false
+    },
+    {
+      "recording": "20181029_dX_0830_0900",
+      "moving_points": 597667,
+      "orphan_share": 8.867814351469966e-05,
+      "orphan_on_road_share": 0.018867924528301886,
+      "drifted": false
+    },
+    {
+      "recording": "20181029_dX_0900_0930",
+      "moving_points": 623225,
+      "orphan_share": 0.00012675999839544306,
+      "orphan_on_road_share": 0.3670886075949367,
+      "drifted": false
+    },
+    {
+      "recording": "20181029_dX_0930_1000",
+      "moving_points": 713850,
+      "orphan_share": 0.00010366323457308959,
+      "orphan_on_road_share": 0.0945945945945946,
+      "drifted": false
+    },
+    {
+      "recording": "20181029_dX_1000_1030",
+      "moving_points": 596416,
+      "orphan_share": 0.0001006009228457989,
+      "orphan_on_road_share": 0.06666666666666667,
+      "drifted": false
+    },
+    {
+      "recording": "20181030_dX_0800_0830",
+      "moving_points": 521135,
+      "orphan_share": 8.059332034885395e-05,
+      "orphan_on_road_share": 0.42857142857142855,
+      "drifted": false
+    },
+    {
+      "recording": "20181030_dX_0830_0900",
+      "moving_points": 744382,
+      "orphan_share": 0.00040973586142598826,
+      "orphan_on_road_share": 0.9081967213114754,
+      "drifted": false
+    },
+    {
+      "recording": "20181030_dX_0900_0930",
+      "moving_points": 719336,
+      "orphan_share": 6.811837583549273e-05,
+      "orphan_on_road_share": 0.3673469387755102,
+      "drifted": false
+    },
+    {
+      "recording": "20181030_dX_0930_1000",
+      "moving_points": 716886,
+      "orphan_share": 8.090547172074779e-05,
+      "orphan_on_road_share": 0.06896551724137931,
+      "drifted": false
+    },
+    {
+      "recording": "20181030_dX_1000_1030",
+      "moving_points": 612792,
+      "orphan_share": 1.958250107703756e-05,
+      "orphan_on_road_share": 0.16666666666666666,
+      "drifted": false
+    },
+    {
+      "recording": "20181101_dX_0800_0830",
+      "moving_points": 596190,
+      "orphan_share": 9.56071051174961e-05,
+      "orphan_on_road_share": 0.05263157894736842,
+      "drifted": false
+    },
+    {
+      "recording": "20181101_dX_0830_0900",
+      "moving_points": 684757,
+      "orphan_share": 0.0001591805560220633,
+      "orphan_on_road_share": 0.6972477064220184,
+      "drifted": false
+    },
+    {
+      "recording": "20181101_dX_0900_0930",
+      "moving_points": 723032,
+      "orphan_share": 0.0005006694032905874,
+      "orphan_on_road_share": 0.712707182320442,
+      "drifted": false
+    },
+    {
+      "recording": "20181101_dX_0930_1000",
+      "moving_points": 708959,
+      "orphan_share": 3.808400767886436e-05,
+      "orphan_on_road_share": 0.4444444444444444,
+      "drifted": false
+    },
+    {
+      "recording": "20181101_dX_1000_1030",
+      "moving_points": 763246,
+      "orphan_share": 0.0004769104587511759,
+      "orphan_on_road_share": 0.9313186813186813,
+      "drifted": false
+    }
+  ]
+}
