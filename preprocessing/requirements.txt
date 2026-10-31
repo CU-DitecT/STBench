@@ -1,0 +1,18 @@
+# Versions used to produce the reference outputs (Python 3.10.18, GEOS 3.13.1, PROJ 9.5.1).
+numpy==2.2.6
+pandas==2.3.2
+geopandas==1.1.1
+shapely==2.1.1
+pyproj==3.7.1
+pyogrio==0.11.1
+networkx==3.4.2
+scipy==1.15.3
+PyYAML==6.0.3
+matplotlib==3.10.5
+pillow==11.3.0
+# optional: satellite basemap in visualize.py
+contextily==1.6.2
+# optional: fetch_network.py only
+osmnx==2.0.7
+# I-24 only: streams the raw JSON
+ijson==3.6.0

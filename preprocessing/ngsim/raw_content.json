@@ -1,0 +1,7 @@
+{
+  "source": "data.transportation.gov dataset 8ect-6jqj (NGSIM Vehicle Trajectories and Supporting Data), Location = us-101",
+  "rows_us101": 4802933,
+  "rows": 4098933,
+  "content_sha256": "97fed3bc6ed98ec18f76d7dc354f304d0e06820be2437df01b378563433d7e2a",
+  "content": "SHA-256 of the columns Vehicle_ID, Global_Time, Local_Y, Global_X, Global_Y, v_Class, v_Vel, Lane_ID (little-endian int64 / float64, one column after another) after dropping exact duplicate rows and sorting by Vehicle_ID, Global_Time"
+}

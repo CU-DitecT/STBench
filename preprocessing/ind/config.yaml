@@ -1,0 +1,60 @@
+# inD location 2 (Aachen, Bismarckstraße / Schlossstraße / Rehmannstraße) ->
+# per-segment traffic dataset (average vehicle count, flow, speed in 1 s bins).
+# Paths are relative to the repository root. Every value that affects the
+# output is pinned here; see README.md for the reasoning.
+dataset: ind
+
+paths:
+  raw_dir: data/raw/ind                 # inD NN_tracks.csv / NN_tracksMeta.csv / NN_recordingMeta.csv (README.md)
+  interim_dir: data/interim/ind         # cache: downsampled tracks, matched pieces
+  output_dir: data/processed/ind
+  network: preprocessing/ind/network/edges.geojson
+  raw_checksums: preprocessing/ind/raw_checksums.sha256
+  expected_outputs: preprocessing/ind/expected_outputs.json
+
+recordings:
+  location_id: 2            # recordings 18-29, all used
+  exclude: {}
+
+area:
+  metric_crs: EPSG:25832    # UTM 32N, metres (the dataset's own frame)
+
+sampling:
+  matching_hz: 5            # raw data is 25 Hz; every 5th frame is matched
+  bin_seconds: 1
+  exclude_types: [pedestrian, bicycle]   # cars and trucks/buses only
+  parked_max_displacement_m: 10          # tracks that never move further are dropped
+
+matching:
+  max_distance_m: 20
+  heading_tolerance_deg: 45
+  heading_window_s: 1.0     # centred difference for the vehicle heading
+  glitch_window_s: 3.0      # short bounces / gaps folded into neighbours
+  intersection_relabel_s: 9.0
+  bridge_factor: 2.0        # skipped short edges are bridged when the shortest
+  bridge_slack_m: 20.0      # path is <= factor x sample gap + slack
+
+drift_check:
+  cell_m: 3.0
+  moving_kmh: 10.0
+  orphan_share: 0.01        # flag when > 1% of moving points sit where no
+  on_road_share: 0.5        # other recording drives and < 50% of those are
+  on_road_m: 8.0            # within 8 m of a drive edge
+
+clipping:
+  # one fixed camera: the observed stretch of an edge is taken from all
+  # recordings pooled (not intersected per recording, which would cut the
+  # quiet side streets to whatever the emptiest recording happened to show)
+  moving_kmh: 5.0
+  quantiles: [0.01, 0.99]
+  min_samples: 30
+  snap_m: 10.0              # reaching within max(snap_m, snap_fraction x length)
+  snap_fraction: 0.1        # of an end counts as reaching it
+  min_observed_m: 20.0
+
+free_flow:                  # reference value in nodes.csv only, never applied
+  percentile: 85
+  min_vehicle_seconds: 1.0
+  min_bins: 100             # 100 s of traffic
+
+workers: 6

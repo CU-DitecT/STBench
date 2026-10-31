@@ -1,0 +1,14 @@
+ramp,direction,kind,name,landmark_start,landmark_end,osm_from,osm_to,ramp_from,ramp_to,area_from,area_to,junction_mi,kept
+wb_OH_off,WB,off,WB off-ramp Old Hickory Blvd,62.69,62.75,62.6129,62.703,62.5508,62.703,62.5508,62.75,62.703,True
+wb_OH_on,WB,on,WB on-ramp Old Hickory Blvd,62.29,61.51,62.2868,62.4744,62.2868,62.4744,61.51,62.4744,62.2868,True
+wb_HH_off,WB,off,WB off-ramp Hickory Hollow Pkwy,60.52,60.21,60.1762,60.2407,60.1762,60.2407,60.1762,60.52,60.2407,True
+wb_HH_on,WB,on,WB on-ramp Hickory Hollow Pkwy,59.89,,59.8897,59.9307,59.8897,59.9307,59.8897,59.9307,59.8897,True
+wb_BR_off,WB,off,WB off-ramp Bell Rd,59.54,,59.4909,59.542,59.4909,59.542,59.4909,59.542,59.542,True
+wb_BR_on,WB,on,WB on-ramp Bell Rd,59.28,59.09,59.2894,59.3294,59.2894,59.3294,59.09,59.3294,59.2894,True
+eb_OH_on,EB,on,EB on-ramp Old Hickory Blvd,62.86,63.07,62.6761,62.9073,62.6699,62.9073,62.6699,63.07,62.9073,False
+eb_OH_off,EB,off,EB off-ramp Old Hickory Blvd,61.95,62.33,62.3161,62.4356,62.3161,62.4356,61.95,62.4356,62.3161,True
+eb_HH_on,EB,on,EB on-ramp Hickory Hollow Pkwy,60.43,60.7,60.3523,60.4689,60.3523,60.4689,60.3523,60.7,60.4689,True
+eb_HH_off_B,EB,off,EB off-ramp Hickory Hollow Pkwy (B),60.19,,60.1886,60.2331,60.1886,60.2331,60.1886,60.2331,60.1886,True
+eb_HH_off_A,EB,off,EB off-ramp Hickory Hollow Pkwy (A),59.83,59.86,59.8477,59.938,59.8477,59.938,59.83,59.938,59.8477,True
+eb_BR_on,EB,on,EB on-ramp Bell Rd,59.65,,59.4703,59.6699,59.4703,59.6699,59.4703,59.6699,59.6699,True
+eb_BR_off,EB,off,EB off-ramp Bell Rd,59.12,59.27,59.2739,59.3153,59.2739,59.3153,59.12,59.3153,59.2739,False

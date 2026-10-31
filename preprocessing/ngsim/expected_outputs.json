@@ -1,0 +1,14 @@
+{
+  "traffic_shape": [
+    1770,
+    23,
+    3
+  ],
+  "traffic_sha256": "43666f2196f8e5faec08577c7d6b1ac78509908b8998f887f298189ca2f685ec",
+  "observed_mask_sha256": "6a575e651e3e3f33e8f700ad4c74ab93cb39b0330c31c9f5f19e21fcc08b4b86",
+  "nodes_csv_sha256": "835613be3dba9e98120c0501180f8f7329447f43047f119c1804fc7d92e59810",
+  "adjacency_csv_sha256": "c2128fae12459adb7024ec1246c85f6388ac34ff2bd637f215a6d76d400a203d",
+  "recording_boundaries_sha256": "af624a149bb2fe30f7b0156bc4a87051e5dd5392975c9e61db21bc2df2cc0a4d",
+  "pieces": 1,
+  "speed_nan_share": 0.054778
+}

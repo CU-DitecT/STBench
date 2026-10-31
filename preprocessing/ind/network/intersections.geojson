@@ -1,0 +1,8 @@
+{"type": "FeatureCollection", "name": "intersections", "features": [
+{"type": "Feature", "properties": {"y": 50.7694079, "x": 6.1005458, "street_count": 6, "highway": null}, "geometry": {"type": "Point", "coordinates": [6.1005458, 50.7694079]}},
+{"type": "Feature", "properties": {"y": 50.7686513, "x": 6.1042431, "street_count": 4, "highway": null}, "geometry": {"type": "Point", "coordinates": [6.1042431, 50.7686513]}},
+{"type": "Feature", "properties": {"y": 50.7684373, "x": 6.1022242, "street_count": 3, "highway": null}, "geometry": {"type": "Point", "coordinates": [6.1022242, 50.7684373]}},
+{"type": "Feature", "properties": {"y": 50.7680898, "x": 6.1006618, "street_count": 3, "highway": null}, "geometry": {"type": "Point", "coordinates": [6.1006618, 50.7680898]}},
+{"type": "Feature", "properties": {"y": 50.7674826, "x": 6.1029553, "street_count": 1, "highway": "turning_circle"}, "geometry": {"type": "Point", "coordinates": [6.1029553, 50.7674826]}},
+{"type": "Feature", "properties": {"y": 50.7683754, "x": 6.1021428, "street_count": 3, "highway": null}, "geometry": {"type": "Point", "coordinates": [6.1021428, 50.7683754]}}
+]}

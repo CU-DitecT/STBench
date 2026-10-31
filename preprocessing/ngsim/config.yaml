@@ -1,0 +1,62 @@
+# NGSIM US-101 (Los Angeles, southbound, 2005-06-15 07:50-08:35) -> per-segment
+# traffic dataset (average vehicle count, flow, speed in 1.5 s bins) on 21
+# mainline segments plus the on- and off-ramp. Paths are relative to the
+# repository root. Every value that affects the output is pinned here; see
+# README.md for the reasoning.
+dataset: ngsim
+
+paths:
+  raw_file: data/raw/ngsim/ngsim.csv    # data.transportation.gov NGSIM table (README.md)
+  interim_dir: data/interim/ngsim       # cache: downsampled tracks, matched pieces
+  output_dir: data/processed/ngsim
+  network: preprocessing/ngsim/network/edges.geojson
+  raw_content: preprocessing/ngsim/raw_content.json
+  expected_outputs: preprocessing/ngsim/expected_outputs.json
+
+area:
+  metric_crs: EPSG:32611    # UTM 11N, metres
+
+sampling:
+  matching_hz: 5            # raw data is 10 Hz; every 2nd frame is matched
+  bin_seconds: 1.5
+  exclude_types: [Motorcycle]            # autos and trucks only
+  parked_max_displacement_m: 10
+
+lane_groups:                # NGSIM Lane_ID: 1-5 mainline, 6 auxiliary, 7 on-ramp, 8 off-ramp
+  - {lanes: [1, 2, 3, 4, 5, 6], highway: [motorway]}
+  - {lanes: [7, 8], highway: [motorway_link]}
+
+matching:
+  max_distance_m: 20
+  heading_tolerance_deg: 45
+  heading_window_s: 1.0     # centred difference for the vehicle heading
+  glitch_window_s: 3.0      # short bounces / gaps folded into neighbours
+  intersection_relabel_s: 9.0
+  bridge_factor: 2.0        # skipped short edges are bridged when the shortest
+  bridge_slack_m: 20.0      # path is <= factor x sample gap + slack
+
+clipping:
+  moving_kmh: 5.0
+  quantiles: [0.01, 0.99]   # observed stretch of an edge
+  min_samples: 30
+  snap_m: 10.0              # reaching within max(snap_m, snap_fraction x length)
+  snap_fraction: 0.1        # of an end counts as reaching it
+  min_observed_m: 20.0
+  # where the camera picks up or loses most vehicles (tracks starting / ending
+  # on the edge: the ramps and the two end segments), start the stretch where
+  # 95% of tracks have appeared and end it before 5% have disappeared
+  camera_edge_quantile: 0.95
+
+coverage:                   # trims the start (section filling) and the end (emptying)
+  window_s: 5.0             # judged in 5 s windows, independent of bin_seconds
+  cell_m: 40.0
+  active_share: 0.5         # a cell is normally active if seen in >= 50% of windows
+  factor: 0.9               # keep windows with coverage >= 0.9 x median
+  margin_windows: 1
+  min_piece_windows: 24
+  origin: [-118.366231, 34.134755]
+
+free_flow:                  # reference value in nodes.csv only, never applied
+  percentile: 85
+  min_vehicle_seconds: 1.0
+  min_bins: 67              # 100 s of traffic

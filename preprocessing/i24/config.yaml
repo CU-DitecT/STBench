@@ -1,0 +1,74 @@
+# I-24 MOTION (Nashville, mile markers 58.7-62.8, both directions) -> per-segment
+# traffic dataset (average vehicle count, flow, speed in 5 s bins) on ~200 m
+# mainline segments plus the ramps, counted only inside their designated areas. Paths are relative to the
+# repository root. Every value that affects the output is pinned here; see
+# README.md for the reasoning.
+dataset: i24
+
+paths:
+  raw_dir: data/raw/i24                 # the 10 zipped JSON files (README.md)
+  interim_dir: data/interim/i24         # cache: downsampled tracks, matched pieces
+  output_dir: data/processed/i24
+  network: preprocessing/i24/network/edges.geojson
+  ramp_areas: preprocessing/i24/network/ramp_areas.csv
+  raw_checksums: preprocessing/i24/raw_checksums.sha256
+  expected_outputs: preprocessing/i24/expected_outputs.json
+
+recordings:                 # recording name -> raw file (06:00-10:00 CST; Black Friday 06:00-17:00)
+  i24_20221121: 637b023440527bf2daa5932f__post1.zip
+  i24_20221122: 637c399add50d54aa5af0cf4__post2.zip
+  i24_20221123: 637d8ea678f0cb97981425dd__post3.zip
+  i24_20221124: 637f0d5f78f0cb97981425de__post4.zip
+  i24_20221125: 6380728cdd50d54aa5af0cf5__post5.zip
+  i24_20221128: 638450a3dd50d54aa5af0cf6__post8.zip
+  i24_20221129: 63858a2cfb3ff533c12df166__post9.zip
+  i24_20221130: 6386d89efb3ff533c12df167__post10.zip
+  i24_20221201: 63882be478f0cb97981425df__post11.zip
+  i24_20221202: 63898d48d430891009401330__post12.zip
+
+area:                       # road coordinates on a local plane (prepare.py), metres
+  metric_crs: "+proj=tmerc +lat_0=0 +lon_0=0 +k=1 +x_0=0 +y_0=0 +ellps=WGS84 +units=m +no_defs"
+
+sampling:
+  matching_hz: 5            # raw data is 25 Hz; every 5th sample is matched
+  bin_seconds: 5
+  exclude_types: []         # all six classes (no motorcycles in I-24 MOTION)
+  parked_max_displacement_m: 10
+  ramp_zone_m: 22.5         # interim lane zone (prepare.py); used only by the coverage check
+
+ramps:                      # designated ramp areas (build_network.py) and the ramp rule (assign.py)
+  through_lanes_m: 18.0     # the four through lanes end here (lane centres ~4.5 / 8.3 / 12 / 15.8 m)
+  view_m: 38.0              # the cameras' reach from the median
+  osm_search_mi: 0.3        # OSM ramp points are searched this far from a ramp's landmarks,
+  osm_gap_mi: 0.02          # an OSM ramp piece ends at a gap this long,
+  osm_attach_mi: 0.05       # and it must lie this close to the landmarks
+  extend_background: 5.0    # the ramp itself is extended through cells with >= 5 x the traffic
+  extend_share: 0.25        # beyond the through lanes next to ramp-free mainline and >= 25 % of its own
+  background_mi:            # ramp-free mainline stretches for that reference level
+    WB: [60.9, 61.4]
+    EB: [61.0, 61.4]        # (EB 60.84-60.96 is a camera outage on three days)
+  stitch_gap_s: [-2.0, 3.0] # fragment break: the next fragment starts within this time of the end,
+  stitch_along_m: 25.0      # where the last speed puts the vehicle (within this distance),
+  stitch_lateral_m: 2.5     # at the same lateral position (within this)
+  max_step_s: 1.0           # consecutive samples further apart are not joined into a movement
+
+camera_gaps:                # stretches where vehicles are lost between cameras, per day
+  cell_m: 10.0              # flow profile resolution along every segment
+  factor: 0.85              # a cell is a gap when its flow < 0.85 x the median of its
+                            # mainline section (between ramp junctions); ramps count
+                            # as observed over their whole designated area
+  min_observed_m: 20.0      # a segment needs this much observed length on every day
+
+coverage:                   # time trimming: camera outages and the ends of a day
+  zone_m: 402.0             # quarter-mile zones along each direction
+  window_s: 60.0            # a bin is covered when every normally active zone
+  active_share: 0.5         # (seen in >= 50% of minutes) has a vehicle within +-30 s
+  margin_bins: 1
+  min_piece_bins: 24
+
+free_flow:                  # reference value in nodes.csv only, never applied
+  percentile: 85
+  min_vehicle_seconds: 1.0
+  min_bins: 20
+
+workers: 3                  # parallel processes; Black Friday needs up to ~30 GB in one

@@ -1,0 +1,80 @@
+# pNEUMA (Athens) -> per-segment traffic dataset (average vehicle count, flow,
+# speed in 5 s bins). Paths are relative to the repository root. Every value
+# that affects the output is pinned here; see README.md for the reasoning.
+dataset: pneuma
+
+paths:
+  raw_dir: data/raw/pneuma              # the 20 raw *_dX_*.csv recordings (README.md)
+  interim_dir: data/interim/pneuma      # cache: downsampled tracks, matched pieces
+  output_dir: data/processed/pneuma
+  network: preprocessing/pneuma/network/edges.geojson
+  raw_checksums: preprocessing/pneuma/raw_checksums.sha256
+  expected_outputs: preprocessing/pneuma/expected_outputs.json
+
+recordings:
+  # Excluded after inspection. The drift check below re-detects the first one
+  # automatically; the second has a footprint hole for its whole duration,
+  # which per-recording coverage trimming cannot see.
+  exclude:
+    20181024_dX_0830_0900: >-
+      drone misalignment: Akadimias/Panepistimiou tracks shifted ~30 m onto
+      rooftops for the whole recording (drift check)
+    20181030_dX_0930_1000: >-
+      footprint hole: drone over Syntagma / Panepistimiou-Stadiou missing for the
+      whole recording (25 veh*s on 24 arterials vs 50k-130k in every other recording)
+
+area:
+  bbox: [23.723, 37.975, 23.739, 37.993]  # west, south, east, north (EPSG:4326)
+  metric_crs: EPSG:2100                   # Greek Grid, metres
+
+sampling:
+  matching_hz: 5            # raw data is 25 Hz; every 5th sample is matched
+  bin_seconds: 5
+  exclude_types: [Motorcycle, Bicycle, Pedestrian]
+  parked_max_displacement_m: 10   # tracks that never move further are dropped
+
+matching:
+  max_distance_m: 20
+  heading_tolerance_deg: 45
+  heading_window_s: 1.0     # centred difference for the vehicle heading
+  glitch_window_s: 3.0      # short bounces / gaps folded into neighbours
+  intersection_relabel_s: 9.0
+  bridge_factor: 2.0        # skipped short edges are bridged when the shortest
+  bridge_slack_m: 20.0      # path is <= factor x sample gap + slack
+
+drift_check:
+  cell_m: 3.0
+  moving_kmh: 10.0
+  orphan_share: 0.01        # flag when > 1% of moving points sit where no
+  on_road_share: 0.5        # other recording drives and < 50% of those are
+  on_road_m: 8.0            # within 8 m of a drive edge
+
+clipping:
+  moving_kmh: 5.0
+  quantiles: [0.01, 0.99]   # observed stretch of an edge per recording
+  min_samples: 30
+  snap_m: 10.0              # reaching within max(snap_m, snap_fraction x length)
+  snap_fraction: 0.1        # of an end counts as reaching it
+  min_observed_m: 20.0
+
+links:
+  # segment i -> j when at least min_vehicles matched vehicles drive from i to
+  # j, directly or across unselected edges (intersection connectors shorter
+  # than min_observed_m, streets clipped by the footprint); U-turns (j the
+  # reverse of i) are never linked
+  min_vehicles: 5
+  largest_component_only: true   # drop segments detached from the main network
+
+coverage:
+  cell_m: 40.0
+  active_share: 0.5         # a cell is normally active if seen in >= 50% of bins
+  factor: 0.9               # keep bins with coverage >= 0.9 x recording median
+  margin_bins: 1
+  min_piece_bins: 24
+
+free_flow:                  # reference value in nodes.csv only, never applied
+  percentile: 85
+  min_vehicle_seconds: 1.0
+  min_bins: 20
+
+workers: 5                  # parallel processes; each needs up to ~6 GB RAM
